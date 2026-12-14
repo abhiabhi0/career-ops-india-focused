@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assessIndiaEligibility,assessRole} from '../lib/india-eligibility.mjs';
+test('India remote listing is eligible',()=>assert.equal(assessIndiaEligibility({location:'Remote - India'}).status,'eligible_india'));
+test('Bengaluru on-site listing is eligible but distinct',()=>assert.equal(assessIndiaEligibility({location:'Bengaluru, on-site'}).status,'eligible_india_onsite'));
+test('worldwide posting eligible',()=>assert.equal(assessIndiaEligibility({location:'Remote worldwide'}).status,'eligible_global'));
+test('remote only remains unknown',()=>assert.equal(assessIndiaEligibility({location:'Remote'}).status,'unknown'));
+test('US-only is rejected',()=>assert.equal(assessIndiaEligibility({location:'Remote - US only'}).status,'ineligible'));
+test('conflicting restriction is rejected',()=>assert.equal(assessIndiaEligibility({location:'Remote - India', description:'India not eligible'}).status,'ineligible'));
+test('random mention of India is not eligibility',()=>assert.equal(assessIndiaEligibility({location:'Remote',description:'We have clients in India.'}).status,'unknown'));
+test('role title and experience match',()=>assert.equal(assessRole('Senior Golang Engineer 5+ years',{allowed_titles:['golang'],experience:{min_years:3,max_years:7}}).status,'match'));
+test('high experience requirement rejected',()=>assert.equal(assessRole('Golang Engineer 10+ years',{allowed_titles:['golang'],experience:{min_years:3,max_years:7}}).status,'reject'));

@@ -1,3 +1,26 @@
+## India-first application review (new)
+
+The existing search scanners remain intact. For a safer, practical workflow run:
+
+```bash
+npm install
+cp config/profile.example.yml config/profile.yml
+cp templates/portals.example.yml portals.yml
+npm run scan:api
+npm run jobs:queue
+npm run jobs:test
+```
+
+Open `applications/india-review.html` to see India/global-confirmed roles **separated from uncertain remote roles**. Open links, review requirements and submit the application manually. Then record an actual submission:
+
+```bash
+npm run jobs:mark -- --mark --url "https://company.example/jobs/123" --status applied --confirmed
+```
+
+Neither viewing a listing nor creating an application launcher counts as applying. This workflow keeps application status in ignored local `data/application-status.json`. See [India-focused workflow](docs/INDIA-WORKFLOW.md) for the commands and limits.
+
+---
+
 # Career-Ops (Free-Tier Agents)
 
 This repository is copied from [santifer/career-ops](https://github.com/santifer/career-ops) and modified to work with free-tier AI coding agents.
