@@ -39,8 +39,8 @@ narrative:
 compensation:
   target_range: ""
   currency: "INR"
-  minimum: ""
-  location_flexibility: "Fully remote; must be eligible to work remotely from India"
+  minimum: "35 LPA (negotiable; edit for your situation)"
+  location_flexibility: "Remote from India preferred; India-based onsite/hybrid also considered"
 
 location:
   country: "India"
@@ -78,6 +78,14 @@ job_criteria:
     - "India"
     - "Bengaluru"
     - "Bangalore"
+    - "Hyderabad"
+    - "Pune"
+    - "Mumbai"
+    - "Chennai"
+    - "Delhi"
+    - "Noida"
+    - "Gurugram"
+    - "Indore"
     - "Worldwide"
     - "Work from anywhere"
   blocked_phrases:
@@ -86,3 +94,6 @@ job_criteria:
     - "salesforce developer"
     - "sap consultant"
     - "mobile app developer"
+
+# India-review queue treats unknown geography as requiring manual verification.
+# It never claims that "remote" alone means Indian candidates are eligible.
