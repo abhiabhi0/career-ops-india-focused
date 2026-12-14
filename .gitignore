@@ -49,3 +49,5 @@ package-lock.json
 data/search-urls.tsv
 # Local application progress
 data/application-status.json
+
+data/daily-logs/

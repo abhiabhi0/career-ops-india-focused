@@ -26,7 +26,8 @@
     "collect-urls": "node collect-urls.js",
     "jobs:queue": "node scripts/india-queue.mjs",
     "jobs:mark": "node scripts/india-queue.mjs",
-    "jobs:test": "node --test test/*.test.mjs"
+    "jobs:test": "node --test test/*.test.mjs",
+    "jobs:daily": "node scripts/daily-discovery.mjs"
   },
   "keywords": [
     "ai",

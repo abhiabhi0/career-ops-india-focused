@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import yaml from 'js-yaml';
 import {assessIndiaEligibility, assessRole} from '../lib/india-eligibility.mjs';
 
-const root = resolve(import.meta.dirname || new URL('..', import.meta.url).pathname, '..');
+const root = fileURLToPath(new URL('../', import.meta.url));
 const pipeline = resolve(root, 'data/pipeline.md');
 const out = resolve(root, 'applications/india-review.html');
 const indexFile = resolve(root, 'applications/india-review.json');

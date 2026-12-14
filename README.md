@@ -164,3 +164,7 @@ The system is fully autonomous regarding location.
 2. **Strict Filtering**: It excludes roles restricted to locations not in your allowed list, even if labeled "Remote".
 3. **Targeted Search**: It only keeps roles matching your configured locations (e.g., Remote, APAC, specific cities).
 4. **Template Expansion**: Search queries in `portals.yml` can use `{locations}` placeholders that expand to your profile's location list.
+
+## Scheduled daily discovery
+
+Run `npm run jobs:daily` or install the Windows daily task with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/schedule-daily.ps1 -Time 09:00`. See [daily discovery setup](docs/DAILY-DISCOVERY.md).
